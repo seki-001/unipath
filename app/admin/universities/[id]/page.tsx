@@ -8,6 +8,8 @@ export const revalidate = 0
 
 export default async function EditUniversityPage({ params }: { params: { id: string } }) {
   const supabase = createClient()
+  if (!supabase) notFound()
+
   const { data: university } = await supabase
     .from('universities')
     .select('*')

@@ -6,6 +6,9 @@ export const revalidate = 0
 
 async function getStats() {
   const supabase = createClient()
+  if (!supabase) {
+    return { universities: 0, scholarships: 0, countries: 0 }
+  }
   const [unis, scholarships, countries] = await Promise.all([
     supabase.from('universities').select('id', { count: 'exact', head: true }),
     supabase.from('scholarships').select('id', { count: 'exact', head: true }),
@@ -20,6 +23,7 @@ async function getStats() {
 
 async function getRecentUniversities() {
   const supabase = createClient()
+  if (!supabase) return []
   const { data } = await supabase
     .from('universities')
     .select('id, name, country, created_at')
@@ -30,6 +34,7 @@ async function getRecentUniversities() {
 
 async function getRecentScholarships() {
   const supabase = createClient()
+  if (!supabase) return []
   const { data } = await supabase
     .from('scholarships')
     .select('id, name, country, created_at')

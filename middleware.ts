@@ -1,11 +1,17 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { createMiddlewareClient } from '@/lib/supabase'
+import { createMiddlewareClient, isSupabaseConfigured } from '@/lib/supabase'
 
 export async function middleware(request: NextRequest) {
+  if (!isSupabaseConfigured()) {
+    return NextResponse.next()
+  }
+
   const response = NextResponse.next({ request })
   const supabase = createMiddlewareClient(request, response)
 
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
 
   const isAdminPath = request.nextUrl.pathname.startsWith('/admin')
   const isLoginPath = request.nextUrl.pathname === '/admin/login'

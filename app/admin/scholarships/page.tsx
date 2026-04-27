@@ -7,10 +7,12 @@ export const revalidate = 0
 
 export default async function AdminScholarshipsPage() {
   const supabase = createClient()
-  const { data: scholarships } = await supabase
-    .from('scholarships')
-    .select('id, name, slug, country, funding_type, deadline, target_students, featured, created_at')
-    .order('name', { ascending: true })
+  const { data: scholarships = [] } = supabase
+    ? await supabase
+        .from('scholarships')
+        .select('id, name, slug, country, funding_type, deadline, target_students, featured, created_at')
+        .order('name', { ascending: true })
+    : { data: [] }
 
   return (
     <div className="space-y-6">

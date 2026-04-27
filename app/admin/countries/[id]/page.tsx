@@ -8,6 +8,8 @@ export const revalidate = 0
 
 export default async function EditCountryPage({ params }: { params: { id: string } }) {
   const supabase = createClient()
+  if (!supabase) notFound()
+
   const { data: country } = await supabase.from('countries').select('*').eq('id', params.id).single()
   if (!country) notFound()
 

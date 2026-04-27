@@ -7,10 +7,12 @@ export const revalidate = 0
 
 export default async function AdminUniversitiesPage() {
   const supabase = createClient()
-  const { data: universities } = await supabase
-    .from('universities')
-    .select('id, name, slug, country, city, tuition_min, tuition_max, language, featured, created_at')
-    .order('name', { ascending: true })
+  const { data: universities = [] } = supabase
+    ? await supabase
+        .from('universities')
+        .select('id, name, slug, country, city, tuition_min, tuition_max, language, featured, created_at')
+        .order('name', { ascending: true })
+    : { data: [] }
 
   return (
     <div className="space-y-6">

@@ -7,10 +7,9 @@ export const revalidate = 0
 
 export default async function AdminCountriesPage() {
   const supabase = createClient()
-  const { data: countries } = await supabase
-    .from('countries')
-    .select('*')
-    .order('name', { ascending: true })
+  const { data: countries = [] } = supabase
+    ? await supabase.from('countries').select('*').order('name', { ascending: true })
+    : { data: [] }
 
   return (
     <div className="space-y-6">
