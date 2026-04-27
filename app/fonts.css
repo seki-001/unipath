@@ -1,0 +1,2 @@
+/* Load before globals.css. Separate file so @tailwind in globals is not broken by @import order rules. */
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
