@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UniPathAfrica
 
-## Getting Started
+University and scholarship discovery for African students — Next.js 14, Supabase, Tailwind.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
+cp .env.example .env.local
+# Edit .env.local with your Supabase URL and anon key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Admin: [http://localhost:3000/admin/login](http://localhost:3000/admin/login).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase (first time)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a project at [supabase.com](https://supabase.com).
+2. In **SQL Editor**, run the schema from `docs/context.md` (Step 2 — `universities`, `scholarships`, `countries` tables + RLS `SELECT` policies).
+3. **Settings → API**: copy **Project URL** and **anon public** key into `.env.local`.
+4. **Authentication → Users**: add an admin user (email + password) for the dashboard.
+5. Optional: import data with `npm run import:universities` and `npm run import:scholarships` (place `.xlsx` files in the project root as expected by the scripts), or use **Admin → Import Excel** after deploy.
 
-## Learn More
+## Deploy on Vercel (do this once)
 
-To learn more about Next.js, take a look at the following resources:
+1. **Import the repo** on [vercel.com/new](https://vercel.com/new) and select this GitHub project.
+2. **Environment variables** (Project → Settings → Environment Variables). Add for **Production** (and Preview if you use it):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Name | Value |
+|------|--------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase **Project URL** (Settings → API) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase **anon public** key |
+| `NEXT_PUBLIC_SITE_URL` | Your live URL, e.g. `https://your-app.vercel.app` or your custom domain |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Redeploy** the latest `main` (Deployments → … → Redeploy), or push a commit so a new build runs.
 
-## Deploy on Vercel
+4. **Node**: the repo sets `engines.node` to `>=20`. Vercel uses Node 20+ by default; if a build ever fails, set **Node.js Version** to **20.x** in Project → Settings → General.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+After env vars are set, the public site and admin can load data from Supabase. Without them, the app builds but listings stay empty.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+| Command | Purpose |
+|--------|---------|
+| `npm run dev` | Dev server |
+| `npm run build` | Production build (runs `next-sitemap` after) |
+| `npm run lint` | ESLint |
+| `npm run import:universities` | Import universities from `universities_data_clean.xlsx` |
+| `npm run import:scholarships` | Import scholarships from `scholarships_data.xlsx` |
+
+## License
+
+Private / your terms.
